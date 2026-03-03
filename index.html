@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InnerWealth</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green-deep: #2E4A3F;
+    --cream: #F6F1E8;
+    --cream-alt: #EFE7DB;
+    --gold-soft: #C6A96B;
+    --text-dark: #2B2B2B;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.8;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+section {
+    padding: 120px 12%;
+    position: relative;
+}
+
+section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--gold-soft), transparent);
+    opacity: 0.3;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--green-deep);
+    margin-bottom: 25px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+h1 { 
+    font-size: 64px; 
+    text-align:center; 
+    font-weight: 400;
+    letter-spacing: 0.03em;
+}
+
+h2 { 
+    font-size: 42px; 
+    text-align:center;
+    font-weight: 500;
+}
+
+h3 { 
+    font-size: 26px;
+    font-weight: 500;
+}
+
+p { 
+    margin-bottom: 20px; 
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.hero {
+    text-align:center;
+    padding-top:160px;
+    padding-bottom:160px;
+    position: relative;
+}
+
+.hero::before {
+    display: none;
+}
+
+.subtitle {
+    font-size:24px;
+    margin-bottom:35px;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    color: var(--text-dark);
+    opacity: 0.9;
+}
+
+.gold-line {
+    width:80px;
+    height:1px;
+    background: linear-gradient(to right, transparent, var(--gold-soft), transparent);
+    margin:35px auto;
+    position: relative;
+}
+
+.gold-line::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 4px;
+    height: 4px;
+    background-color: var(--gold-soft);
+    border-radius: 50%;
+}
+
+.button {
+    display:inline-block;
+    margin-top:50px;
+    padding:16px 42px;
+    border:1.5px solid var(--green-deep);
+    color:var(--green-deep);
+    text-decoration:none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 13px;
+    position: relative;
+    overflow: hidden;
+    background-color: transparent;
+}
+
+.button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: var(--green-deep);
+    transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+}
+
+.button:hover::before {
+    left: 0;
+}
+
+.button:hover {
+    color: white;
+    box-shadow: 0 8px 24px rgba(46, 74, 63, 0.15);
+    transform: translateY(-2px);
+}
+
+.alt-bg { 
+    background-color: var(--cream-alt);
+    box-shadow: inset 0 1px 0 rgba(198, 169, 107, 0.1);
+}
+
+/* ACCORDION LUXURY */
+
+.accordion {
+    max-width: 820px;
+    margin: auto;
+    margin-top: 50px;
+}
+
+.accordion-item {
+    border-bottom: 1px solid rgba(198, 169, 107, 0.25);
+    padding: 32px 0;
+    transition: all 0.3s ease;
+}
+
+.accordion-item:hover {
+    padding-left: 8px;
+}
+
+.accordion-title {
+    cursor: pointer;
+    font-size: 26px;
+    font-family: 'Playfair Display', Georgia, serif;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+.accordion-title:hover { 
+    color: var(--gold-soft);
+}
+
+.accordion-icon {
+    width: 20px;
+    height: 20px;
+    position: relative;
+    transition: transform 0.4s ease;
+    flex-shrink: 0;
+    margin-left: 20px;
+}
+
+.accordion-icon::before,
+.accordion-icon::after {
+    content: "";
+    position: absolute;
+    background-color: var(--green-deep);
+    transition: all 0.4s ease;
+}
+
+.accordion-icon::before {
+    width: 20px;
+    height: 1.5px;
+    top: 9px;
+    left: 0;
+}
+
+.accordion-icon::after {
+    width: 1.5px;
+    height: 20px;
+    left: 9px;
+    top: 0;
+}
+
+.accordion-item.active .accordion-icon::after {
+    opacity: 0;
+    transform: rotate(90deg);
+}
+
+.accordion-item.active .accordion-icon::before {
+    background-color: var(--gold-soft);
+}
+
+.accordion-content {
+    overflow: hidden;
+    height: 0;
+    transition: height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-content-inner {
+    padding-top: 28px;
+    padding-right: 40px;
+    color: var(--text-dark);
+    opacity: 0.9;
+}
+
+.center { text-align:center; }
+
+/* GEOMETRIC DECORATIVE ELEMENTS */
+
+.geometric-corner {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    opacity: 0.15;
+}
+
+.geometric-corner.top-left {
+    top: 40px;
+    left: 40px;
+    border-top: 1.5px solid var(--gold-soft);
+    border-left: 1.5px solid var(--gold-soft);
+}
+
+.geometric-corner.top-right {
+    top: 40px;
+    right: 40px;
+    border-top: 1.5px solid var(--gold-soft);
+    border-right: 1.5px solid var(--gold-soft);
+}
+
+.geometric-corner.bottom-left {
+    bottom: 40px;
+    left: 40px;
+    border-bottom: 1.5px solid var(--gold-soft);
+    border-left: 1.5px solid var(--gold-soft);
+}
+
+.geometric-corner.bottom-right {
+    bottom: 40px;
+    right: 40px;
+    border-bottom: 1.5px solid var(--gold-soft);
+    border-right: 1.5px solid var(--gold-soft);
+}
+
+.geometric-corner::before {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: var(--gold-soft);
+    border-radius: 50%;
+}
+
+.geometric-corner.top-left::before { top: -3px; left: -3px; }
+.geometric-corner.top-right::before { top: -3px; right: -3px; }
+.geometric-corner.bottom-left::before { bottom: -3px; left: -3px; }
+.geometric-corner.bottom-right::before { bottom: -3px; right: -3px; }
+
+.floating-shape {
+    position: absolute;
+    opacity: 0.08;
+    pointer-events: none;
+}
+
+.diamond {
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid var(--gold-soft);
+    transform: rotate(45deg);
+}
+
+.circle {
+    width: 30px;
+    height: 30px;
+    border: 1.5px solid var(--green-deep);
+    border-radius: 50%;
+}
+
+.triangle {
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 35px solid var(--gold-soft);
+}
+
+.hero .floating-shape:nth-child(2) {
+    top: 15%;
+    right: 15%;
+}
+
+.hero .floating-shape:nth-child(3) {
+    bottom: 20%;
+    left: 10%;
+}
+
+.section-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 50px auto;
+    max-width: 200px;
+}
+
+.section-ornament::before,
+.section-ornament::after {
+    content: "";
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-soft), transparent);
+}
+
+.section-ornament .ornament-center {
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid var(--gold-soft);
+    transform: rotate(45deg);
+}
+
+.content-frame {
+    position: relative;
+    padding: 50px;
+    margin: 40px auto;
+}
+
+.content-frame::before,
+.content-frame::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 1.5px solid var(--gold-soft);
+    opacity: 0.2;
+}
+
+.content-frame::before {
+    top: 0;
+    left: 0;
+    border-right: none;
+    border-bottom: none;
+}
+
+.content-frame::after {
+    bottom: 0;
+    right: 0;
+    border-left: none;
+    border-top: none;
+}
+
+.profile-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+    max-width: 900px;
+    margin: 50px auto;
+}
+
+.profile-image-container {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.profile-image-frame {
+    position: relative;
+    width: 280px;
+    height: 320px;
+}
+
+.profile-image-frame::before,
+.profile-image-frame::after {
+    content: "";
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--gold-soft);
+    opacity: 0.4;
+}
+
+.profile-image-frame::before {
+    top: -15px;
+    left: -15px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.profile-image-frame::after {
+    bottom: -15px;
+    right: -15px;
+    border-left: none;
+    border-top: none;
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%) contrast(1.05);
+    transition: all 0.4s ease;
+}
+
+.profile-image-container:hover .profile-image {
+    filter: grayscale(0%) contrast(1.1);
+}
+
+.profile-accent {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--green-deep);
+    transform: rotate(45deg);
+    opacity: 0.15;
+    top: -20px;
+    right: -20px;
+}
+
+.profile-content {
+    flex: 1;
+    padding-top: 20px;
+}
+
+.pillars-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+    max-width: 1000px;
+    margin: 60px auto;
+}
+
+.pillar-card {
+    text-align: center;
+    padding: 50px 30px;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.pillar-card:hover {
+    transform: translateY(-5px);
+}
+
+.pillar-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 30px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pillar-icon::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--gold-soft);
+    transform: rotate(45deg);
+    opacity: 0.3;
+    transition: all 0.4s ease;
+}
+
+.pillar-card:hover .pillar-icon::before {
+    transform: rotate(45deg) scale(1.1);
+    opacity: 0.5;
+}
+
+.pillar-icon::after {
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 60%;
+    border: 2px solid var(--green-deep);
+    transform: rotate(45deg);
+    opacity: 0.2;
+}
+
+.pillar-number {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 36px;
+    color: var(--gold-soft);
+    font-weight: 400;
+    position: relative;
+    z-index: 1;
+}
+
+.pillar-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28px;
+    color: var(--green-deep);
+    margin-bottom: 20px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.pillar-description {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-dark);
+    opacity: 0.85;
+}
+
+.pillar-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold-soft);
+    margin: 25px auto;
+    opacity: 0.4;
+}
+
+@media(max-width:900px){
+    .pillars-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        margin: 40px auto;
+    }
+    
+    .pillar-card {
+        padding: 40px 20px;
+    }
+    .profile-section {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+    
+    .profile-image-frame {
+        width: 240px;
+        height: 280px;
+    }
+    
+    .profile-content {
+        padding-top: 0;
+    }
+    section { padding:100px 8%; }
+    h1 { font-size: 48px; }
+    h2 { font-size: 36px; }
+    .accordion-title { font-size: 22px; }
+    .accordion-item:hover { padding-left: 0; }
+    .geometric-corner { display: none; }
+    .floating-shape { display: none; }
+    .content-frame { padding: 30px 0; }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+    <div class="floating-shape diamond" style="top: 10%; left: 8%;"></div>
+    <div class="floating-shape circle" style="top: 15%; right: 12%;"></div>
+    <div class="floating-shape triangle" style="bottom: 15%; left: 15%; opacity: 0.05;"></div>
+    
+    <h1>InnerWealth</h1>
+    <div class="gold-line"></div>
+    <p class="subtitle">Arhitectura interioară a bunăstării prin relația cu banii</p>
+    <p>Bunăstarea nu începe din venit. Începe din claritate, structură și asumare.</p>
+    <a href="https://calendly.com/carmen-podar" class="button" target="_blank">Fă primul pas</a>
+</section>
+
+<!-- CINE SUNT -->
+
+<section>
+    <div class="geometric-corner top-left"></div>
+    <div class="geometric-corner bottom-right"></div>
+    
+    <h2>Cine sunt?</h2>
+    <div class="gold-line"></div>
+    
+    <div class="profile-section">
+        <div class="profile-image-container">
+            <div class="profile-image-frame">
+                <img src="carmen-podar.jpeg"
+                     alt="Carmen Podar" 
+                     class="profile-image">
+            </div>
+            <div class="profile-accent"></div>
+        </div>
+        
+        <div class="profile-content">
+            <p>Sunt o femeie care învață să îmbine claritatea lumii materiale cu profunzimea celei interioare.</p>
+            <p>Mă preocupă autenticitatea — să trăiesc și să aleg dintr-un loc care îmi aparține, nu din așteptări sau loialități nevăzute.</p>
+        </div>
+    </div>
+
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-title">
+                Parcurs profesional și investițional
+                <div class="accordion-icon"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-content-inner">
+
+                    <p>Lucrez în domeniul dezvoltării software de peste 19 ani, însă prima mea întâlnire cu programarea a fost în clasele primare.</p>
+
+                    <p>Liceul de informatică mi-a format modul de gândire, iar Facultatea de Calculatoare din cadrul Politehnicii a consolidat această structură: rigoare, claritate și gândire sistemică.</p>
+
+                    <p>Parcursul meu profesional a trecut prin dezvoltare software, management și consultanță în Olanda.</p>
+
+                    <p>Drumul meu în investiții a început la 23 de ani cu primul credit pentru un apartament și a continuat la 27 cu al doilea. Piața imobiliară a fost zona mea de confort până în jurul vârstei de 35 de ani.</p>
+
+                    <p>Ulterior, am început să privesc mai atent relația mea cu banii și să mă educ în zona investițiilor și independenței financiare.</p>
+
+                    <p>InnerWealth s-a născut din conversațiile cu prietenii care, auzindu-mi entuziasmul și claritatea, mi-au cerut să îi ghidez în relația cu banii.</p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CE ESTE -->
+
+<section class="alt-bg">
+    <h2>Ce este InnerWealth?</h2>
+    <div class="gold-line"></div>
+
+    <div class="center content-frame" style="max-width:800px;margin:auto;">
+        <p>InnerWealth este un proces 1:1 de clarificare și restructurare a relației tale cu aria financiară.</p>
+        <p>Nu este despre „mai mult”. Este despre conștientizare, structură și stabilitate interioară.</p>
+        <p><em>Structura susține sufletul. Fără un „De ce”, planul nu este sustenabil.</em></p>
+    </div>
+    
+    <div class="pillars-container">
+        <div class="pillar-card">
+            <div class="pillar-icon">
+                <div class="pillar-number">01</div>
+            </div>
+            <div class="pillar-divider"></div>
+            <h3 class="pillar-title">Conștientizare</h3>
+            <p class="pillar-description">Primul pas este să înțelegi relația ta actuală cu banii — tiparele, emoțiile și convingerile care îți ghidează alegerile financiare.</p>
+        </div>
+        
+        <div class="pillar-card">
+            <div class="pillar-icon">
+                <div class="pillar-number">02</div>
+            </div>
+            <div class="pillar-divider"></div>
+            <h3 class="pillar-title">Structură</h3>
+            <p class="pillar-description">Construim împreună un sistem clar și sustenabil — bugetare, economisire și planificare — adaptat valorilor și obiectivelor tale.</p>
+        </div>
+        
+        <div class="pillar-card">
+            <div class="pillar-icon">
+                <div class="pillar-number">03</div>
+            </div>
+            <div class="pillar-divider"></div>
+            <h3 class="pillar-title">Creștere</h3>
+            <p class="pillar-description">Cu claritate și structură, banii tăi încep să lucreze pentru tine — prin investiții conștiente și decizii asumate din maturitate.</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- CUI SE ADRESEAZĂ -->
+
+<section>
+    <div class="geometric-corner top-right"></div>
+    <div class="geometric-corner bottom-left"></div>
+    
+    <h2>Cui se adresează?</h2>
+    <div class="gold-line"></div>
+
+    <div class="center" style="max-width:800px;margin:auto;">
+        <p>InnerWealth este pentru tine dacă:</p>
+        <p>Câștigi, dar nu reușești să construiești stabilitate.</p>
+        <p>Vrei să înțelegi cum banii pot lucra pentru tine.</p>
+        <p>Simți anxietate sau vinovăție legată de bani.</p>
+        <p>Îți dorești o relație matură și conștientă cu partea financiară.</p>
+    </div>
+</section>
+
+<!-- CUM LUCRĂM -->
+
+<section class="alt-bg">
+    <h2>Cum lucrăm?</h2>
+    <div class="gold-line"></div>
+    
+    <div class="section-ornament">
+        <div class="ornament-center"></div>
+    </div>
+
+    <div style="max-width:800px;margin:auto;">
+        <p style="margin-bottom: 30px;"><strong>Inspirată de experiența din IT, aplic principiile dezvoltării agile în InnerWealth:</strong></p>
+
+        <ul style="list-style: none; padding-left: 0; line-height: 2; margin-bottom: 50px;">
+            <li style="margin-bottom: 15px;">• <strong>Pași clari și adaptabili</strong> — descompunem procesul în sarcini concrete care permit ajustări rapide pe baza progresului tău</li>
+            <li style="margin-bottom: 15px;">• <strong>Prioritizare conștientă</strong> — ce alegi să prioritizezi reflectă valorile și obiectivele tale autentice</li>
+        </ul>
+
+        <h3>Ședința de Conștientizare</h3>
+        <ul style="list-style: none; padding-left: 0; line-height: 2;">
+            <li style="margin-bottom: 15px;">• <strong>Apel introductiv</strong> — 15 minute pentru a ne cunoaște și a clarifica așteptările</li>
+            <li style="margin-bottom: 15px;">• <strong>Formular de reflecție</strong> — întrebări ghidate care te ajută să explorezi relația ta cu banii</li>
+            <li style="margin-bottom: 15px;">• <strong>Sesiune 1:1 de 90 de minute</strong> — explorăm împreună:</li>
+        </ul>
+        <ul style="list-style: none; padding-left: 40px; line-height: 2; margin-top: -10px;">
+            <li style="margin-bottom: 10px;">→ Relația ta actuală cu banii și tiparele care te influențează</li>
+            <li style="margin-bottom: 10px;">→ Unde vrei să ajungi și ce înseamnă bunăstarea pentru tine</li>
+            <li style="margin-bottom: 10px;">→ Primii pași concreți și unelte practice cu care poți începe imediat</li>
+        </ul>
+
+        <div style="text-align: center;">
+            <a href="https://calendly.com/carmen-podar" class="button" target="_blank">Fă primul pas</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="alt-bg">
+    <div class="geometric-corner top-left"></div>
+    <div class="geometric-corner top-right"></div>
+    <div class="geometric-corner bottom-left"></div>
+    <div class="geometric-corner bottom-right"></div>
+    
+    <h2>Transformarea începe aici</h2>
+    <div class="gold-line"></div>
+    <p style="text-align: center; max-width: 700px; margin: 0 auto 40px; font-size: 18px; opacity: 0.9;">Pentru cei care aleg să construiască o relație profundă și durabilă cu bunăstarea</p>
+    
+    <div style="max-width:800px;margin:auto;">
+        <ul style="list-style: none; padding-left: 0; line-height: 2;">
+            <li style="margin-bottom: 15px;">• <strong>Pachet de 4 ședințe 1:1</strong> — un parcurs structurat de transformare financiară și emoțională</li>
+        </ul>
+        <ul style="list-style: none; padding-left: 40px; line-height: 2; margin-top: -10px;">
+            <li style="margin-bottom: 10px;">→ <strong>Sesiuni de 90 de minute</strong> — la fiecare 2 săptămâni, pentru integrare reală și progres sustenabil</li>
+            <li style="margin-bottom: 10px;">→ <strong>Focus pe rezultate concrete</strong> — lucrăm pe tiparele tale financiare, bugetare inteligentă, economisire conștientă și investiții asumate</li>
+            <li style="margin-bottom: 10px;">→ <strong>Abordare matură și personalizată</strong> — fiecare pas este adaptat valorilor, ritmului și obiectivelor tale unice</li>
+        </ul>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="https://calendly.com/carmen-podar" class="button" target="_blank">Fă primul pas</a>
+        </div>
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="center">
+    <div class="section-ornament">
+        <div class="ornament-center"></div>
+    </div>
+    
+    <h2>Contact</h2>
+    <div class="gold-line"></div>
+    
+    <div style="max-width:600px;margin:auto;">
+        <p style="font-size: 19px; margin-bottom: 30px;">Pentru întrebări sau clarificări, mă poți contacta direct:</p>
+        <a href="mailto:carmena.podar@gmail.com" style="color: var(--green-deep); text-decoration: none; font-size: 20px; font-weight: 500; letter-spacing: 0.02em; transition: color 0.3s ease; display: inline-block;">carmena.podar@gmail.com</a>
+    </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const items = document.querySelectorAll(".accordion-item");
+
+    items.forEach(item => {
+        const title = item.querySelector(".accordion-title");
+        const content = item.querySelector(".accordion-content");
+
+        title.addEventListener("click", () => {
+
+            const isOpen = item.classList.contains("active");
+
+            items.forEach(i => {
+                i.classList.remove("active");
+                i.querySelector(".accordion-content").style.height = "0px";
+            });
+
+            if (!isOpen) {
+                item.classList.add("active");
+                content.style.height = content.scrollHeight + "px";
+            }
+        });
+    });
+
+});
+</script>
+
+</body>
+</html>
